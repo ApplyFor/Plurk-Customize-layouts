@@ -1,0 +1,878 @@
+@font-face {
+    font-family: nixie;
+    src: url('https://chiaki.uk/assets/AkiNixieNumber-Regular.woff2') format('woff2'),
+    url('https://chiaki.uk/assets/AkiNixieNumber-Regular.woff') format('woff');
+}
+@font-face {
+    font-family: "Diphylleia";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/JAMO-TYPEFACE/Diphylleia@main/Fonts/webfonts/Diphylleia-Regular.woff2') format('woff2'),
+    url('https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/diphylleia/Diphylleia-Regular.ttf') format('truetype');
+}
+@font-face {
+    font-family: "Kaisei Opti";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/FontKai-Kaisei/Kaisei@master/fonts/ttf/opti/KaiseiOpti-Regular.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Huninn';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('https://cdn.jsdelivr.net/gh/justfont/open-huninn-font@master/font/jf-openhuninn-2.1.ttf') format('truetype');
+}
+@font-face {
+    font-family: "Douyin";
+    src: url('https://cdn.jsdelivr.net/gh/bytedance/fonts@main/DouyinSans/DouyinSansBold.ttf') format('truetype');
+}
+
+/*噗浪不能自訂
+@keyframes yurayura {
+    0% , 100% {
+        transform: rotate(10deg);
+    }
+    50% {
+        transform: rotate(-10deg);
+    }
+}
+transform-origin: center bottom;
+animation: yurayura 3s ease-in-out infinite;
+*/
+
+'{:is('{'), #top_bar, :is(url(})), ._lch_, ._lch_ ~ .pop-view, ._lch_ ~ .pop-window {
+    /*主題白色(白練)*/
+    --theme-white-color: 252, 250, 242;
+    /*主題黑色(呂)*/
+    --theme-black-color: 12, 12, 12;
+    /*主題淺色(勿忘草)*/
+    --theme-light-color: 125, 185, 222;
+    /*主題中間色(瑠璃)*/
+    --theme-midtone-color: 0, 92, 175;
+    /*主題深色(紺)*/
+    --theme-dark-color: 15, 37, 64;
+    /*紫*/
+    --murasaki: 89, 44, 99;
+    /*桜*/
+    --sakura: 254, 223, 225;
+    /*空*/
+    --sora: 88, 178, 220;
+    /*水*/
+    --mizu: 129, 199, 212;
+    /*群青*/
+    --gunjyo: 81, 168, 221;
+    /*露草*/
+    --tsuyukusa: 46, 169, 223;
+}
+
+'{:is('{'), #top_bar, .swal-modal, :is(url(})), ._lch_, ._lch_ ~ * {
+    font-family: "ZEN SERIF", 空明朝體, 'Huninn', "Douyin";
+}
+button, h2 {
+    font-family: 'Huninn';
+}
+.karma_hover {
+    font-family: "Diphylleia", "Kaisei Opti";
+}
+
+/*導覽列*/
+'{:is('{'), #top_bar, :is(url(})) {
+    color: rgb(var(--sora));
+}
+'{:is('{'), .bar-color, :is(url(})) {
+    background: rgb(var(--theme-dark-color));
+}
+'{:is('{'), #top_bar .bar-icon, :is(url(})) {
+    color: rgb(var(--sakura));
+}
+'{:is('{'), #top_bar #top-bar-main .tab.current:after, :is(url(})) {
+    background: rgb(var(--sakura));
+    border-radius: 4px;
+}
+
+/*彈出選單*/
+._lch_ ~ .pop-view {
+    border: rgb(var(--theme-light-color)) 2px solid;
+    border-radius: 4px;
+    background: rgb(var(--theme-dark-color));
+}
+._lch_ ~ .pop-view, ._lch_ ~ .pop-menu li a {
+    color: rgb(var(--theme-light-color));
+}
+._lch_ ~ .pop-menu li a:not(.no-hover):hover {
+    color: rgb(var(--theme-dark-color));
+}
+._lch_ ~ .pop-menu li a:not(.no-hover):hover, ._lch_ ~ .pop-menu li.sep {
+    background: rgb(var(--theme-light-color));
+}
+
+/*彈出視窗*/
+._lch_ ~ .pop-window .pop-window-view {
+    background: rgb(var(--theme-dark-color));
+}
+/*iframe無法套用CSS*/
+._lch_ ~ .pop-window .pop-window-frame {
+    background: #FFF;
+}
+
+/*通知*/
+._lch_ ~ #noti-list .pop-view-content {
+    border-radius: 0;
+    background: rgb(var(--theme-dark-color));
+}
+._lch_ ~ #noti-list .header {
+    color: rgb(var(--murasaki));
+    background: rgb(
+        from rgb(var(--sakura))
+        calc(r * 0.954 + (255 - r) * 0.046)
+        calc(g * 0.954 + (255 - g) * 0.046)
+        calc(b * 0.954 + (255 - b) * 0.046)
+    );
+}
+._lch_ ~ #noti-list .header .noti-alert-switch .tip {
+    color: rgb(var(--murasaki));
+}
+._lch_ ~ #noti-list ul {
+    background: rgb(var(--theme-dark-color));
+}
+._lch_ ~ #noti-list li {
+    color: rgb(var(--theme-light-color));
+    border-bottom: rgb(var(--theme-light-color)) 1px solid;
+}
+._lch_ ~ #noti-list li:hover {
+    background: rgba(var(--theme-midtone-color), 0.2);
+}
+._lch_ ~ #noti-list li.new-noti {
+    background: rgb(var(--murasaki));
+}
+._lch_ ~ #noti-list li a {
+    color: rgb(var(--sora));
+}
+._lch_ ~ #noti-list li a:hover {
+    color: #227D51;
+}
+/*我的書籤*/
+.plurk {
+    color: rgb(var(--theme-light-color));
+}
+.divplurk {
+    background: rgb(var(--theme-dark-color));
+}
+#bookmark_holder .bm_item .tag_holder {
+    background-color: rgb(var(--sakura));
+}
+/*自訂佈景*/
+._lch_ ~ .pop-window .pop-window-header {
+    background: rgb(var(--theme-dark-color));
+}
+._lch_ ~ .pop-window .pop-window-close:hover {
+    color: rgba(var(--murasaki));
+}
+
+._lch_ ~ .theme-menu ul {
+    border-bottom: rgb(var(--theme-light-color)) 1px solid;
+}
+._lch_ ~ .theme-menu li {
+    color: rgb(var(--theme-light-color));
+    background: rgb(var(--theme-dark-color));
+}
+._lch_ ~ .theme-menu li:hover {
+    background: rgba(var(--theme-light-color), 0.2);
+}
+
+/*噗文*/
+#form_holder {
+    box-shadow: 1px 1px 3px -3px #fff;
+    background: rgb(var(--theme-dark-color));
+    border-radius: 0 0 4px 4px;
+}
+.plurk_cnt {
+    color: rgb(var(--theme-light-color));
+}
+.plurk_cnt, .response_box, .plurk_box .mini_form {
+    background: rgb(var(--theme-dark-color));
+    border: rgb(var(--theme-light-color)) 2px solid;
+    border-image: none;
+}
+.plurk_cnt {
+    border-radius: 4px;
+}
+.plurk_box .plurk_cnt[id^="plurk_cnt_"] {
+    border-radius: 4px 4px 0 0;
+}
+.mini_form {
+    border-radius: 0 0 4px 4px;
+}
+.response_box, .plurk_box .mini_form {
+    border-top: none;
+}
+
+.timeline-cnt .plurk {
+    width: 360px;
+}
+.timeline-cnt .plurk table{
+    padding: 10px;
+    width: 100%;
+    min-height: 66px;
+}
+.tr_cnt, .td_qual, .td_cnt {
+    display: block !important; /*強制換行*/
+    clear: both;
+}
+.plurk .td_qual {
+    padding: 2px 0 2px 10px;
+}
+.plurk .td_cnt {
+    padding: 10px;
+}
+.response .td_cnt {
+    padding: 2px 5px 5px 10px;
+}
+.plurk .text_holder {
+    width: 100%;
+    line-height: 1.5em;
+}
+.response-status {
+    padding: 8px 0;
+}
+
+/*懸停的噗*/
+.timeline-cnt .display {
+    width: 400px;
+}
+/*展開的噗*/
+.timeline-cnt .plurk_box {
+    width: 440px;
+}
+/* 修正過高的噗載入留言錯位 */
+._lc_:has(#form_holder .loading:not(.hide)) { 
+    height: 150vh;
+    overflow-y: hidden;
+}
+/*回應的噗*/
+.list-container .empty {
+    color: rgb(var(--gunjyo));
+}
+.response.response--highlight .plurk_cnt, .response.response--highlight.show-response-manager .plurk_cnt {
+    background-color: rgb(var(--murasaki));
+}
+.response.show-response-manager .plurk_cnt {
+    background: rgba(var(--mizu), 0.2);
+}
+/*調整河道大頭貼位置*/
+.plurk:not(.response) .td_qual {
+    display: inline-block;
+    position: relative;
+    top: 3px;
+    left: 30px;
+}
+.td_img {
+    position: absolute;
+    top: 6px;
+    left: 12px;
+    z-index: 100;
+}
+.p_img img {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+}
+.name, ._lch_ ~ .colorbox .name {
+    color: #eee;
+}
+.plurk_icon {
+    margin-top: 3px;
+    margin-left: 15px;
+}
+.pinned_plurk_icon {
+    left: -9px;
+}
+.plurk_icon.coin {
+    margin-left: 5px;
+}
+/*彈跳視窗的噗*/
+._lch_ ~ .colorbox .plurk {
+    color: rgb(var(--theme-light-color));
+}
+._lch_ ~ .colorbox .divplurk, ._lch_ ~ .colorbox .response_box, ._lch_ ~ .colorbox .mini_form {
+    background: rgb(var(--theme-dark-color));
+}
+._lch_ ~ .colorbox .divresponse.response--highlight, ._lch_ ~ .colorbox .divresponse.response--highlight.show-response-manager {
+    background-color: rgb(var(--murasaki));
+}
+._lch_ ~ .colorbox .divresponse.show-response-manager {
+    background: rgba(var(--mizu), 0.2);
+}
+._lch_ ~ .colorbox .cbox_right {
+    border: rgb(var(--theme-light-color)) 2px solid;
+    border-radius: 4px;
+    overflow: hidden;
+}
+._lch_ ~ .colorbox .plurk {
+    border-radius: 4px;
+}
+._lch_ ~ .colorbox .response_box {
+    border-top: rgb(var(--theme-light-color)) 2px solid;
+    border-bottom: rgb(var(--theme-light-color)) 2px solid;
+}
+._lch_ ~ .colorbox .mini_form, ._lch_ ~ .colorbox .cbox_right .cbox_ads {
+    border-top: none;
+}
+
+._lch_ ~ .colorbox .cbox_right .cbox_response .list {
+    padding: 5px;
+}
+._lch_ ~ .colorbox .list .plurk {
+    position: relative;
+    margin: 3px 0 !important;
+}
+
+._lch_ ~ .colorbox .cbox_left {
+    background: rgb(var(--sakura));
+    border: rgb(var(--theme-white-color)) 2px solid;
+    border-radius: 4px 0 0 4px;
+}
+._lch_ ~ .colorbox .img-holder {
+    background-color: transparent;
+}
+._lch_ ~ .colorbox:has(.cbox_left[style*="display: block"]) .cbox_right {
+    border-radius: 0 4px 4px 0;
+}
+
+/*投票*/
+.poll-candidate {
+    border: rgb(var(--theme-midtone-color)) 2px solid;
+}
+.poll-candidate .candidate-background {
+    background: rgb(var(--theme-midtone-color));
+}
+.checkbox--label {
+    border: rgb(var(--theme-midtone-color)) 2px solid;
+}
+.checkbox.checked ~ .checkbox--label {
+    border: rgb(var(--sora)) 2px solid;
+}
+.checkbox .checkmark.checkmark-radio {
+    background: rgb(var(--theme-white-color));
+}
+.checkbox--background {
+    box-shadow: inset 0 0 0 2px rgb(var(--theme-white-color));
+    background: rgba(var(--theme-white-color), 0.001);
+}
+.checkbox--control:checked ~ .checkbox--background {
+    background-color: rgba(var(--theme-white-color), 0.95);
+}
+.checkbox--control:focus ~ .checkbox--background {
+    outline: 4px solid rgba(var(--sakura), 0.25);
+}
+.checkbox--control:active:not(:disabled) ~ .checkbox--background {
+    outline: 4px solid rgba(var(--sakura), 0.75);
+}
+.checkbox--control:disabled ~ .checkbox--background {
+    border-color: var(--sakura);
+    background-color: rgba(var(--sakura), 0.3);
+}
+
+/*超連結*/
+.plurk a.ex_link, ._lch_ ~ .pop-window .plurk a.ex_link {
+    color: rgb(var(--sakura));
+}
+.plurk a.meta, ._lch_ ~ .pop-window .plurk a.meta, ._lch_ ~ .colorbox .cbox_right .plurk .cbox-current-target.meta {
+    width: fit-content;
+    padding: 4px 6px;
+    color: rgb(var(--theme-white-color));
+    background: rgba(var(--tsuyukusa), 0.04) !important;
+    border: rgba(var(--gunjyo), 0.08) 1px solid !important;
+}
+.plurk a.meta:hover, ._lch_ ~ .pop-window .plurk a.meta:hover, ._lch_ ~ .colorbox .cbox_right .plurk .cbox-current-target.meta:hover {
+    background: rgba(var(--sora), 0.08) !important;
+    border: rgba(var(--mizu), 0.12) 1px solid !important;
+}
+
+/*互動*/
+plurk-reaction-emoticon .reaction, .reactions__adder, 
+._lch_ ~ .colorbox plurk-reaction-emoticon .reaction, ._lch_ ~ .colorbox .reactions__adder {
+    color: rgb(var(--theme-midtone-color));
+    background: rgb(var(--sora));
+}
+.reactions__adder[data-toggle-from], .reactions__adder:hover, 
+._lch_ ~ .colorbox .reactions__adder[data-toggle-from], ._lch_ ~ .colorbox .reactions__adder:hover {
+    color: rgb(var(--theme-white-color));
+    background: rgba(var(--murasaki));
+}
+._lch_ ~ #emoticon-selector .pop-view-content .header {
+    border-bottom: rgb(var(--theme-light-color)) 2px solid;
+}
+._lch_ ~ #emoticon-selector .header .desc .title {
+    color: rgb(var(--sora));
+}
+._lch_ ~ #emoticon-selector #emoticons-holder {
+    background: rgb(var(--theme-dark-color));
+}
+._lch_ ~ #emoticon-selector #emoticons-holder ul li:hover {
+    background: rgb(var(--mizu));
+}
+._lch_ ~ #emoticon-selector .scroll-bar {
+    background: rgb(var(--theme-light-color));
+}
+._lch_ ~ #emoticon-selector #emoticon-tabs {
+    border-top: rgb(var(--theme-light-color)) 2px solid;
+}
+._lch_ ~ #emoticon-selector #emoticon-tabs li.current{
+    background: rgb(var(--mizu));
+}
+
+/*回應顯示方式*/
+.response-status .response-display-options, ._lch_ ~ .colorbox .response-status .response-display-options {
+    color: rgb(var(--theme-midtone-color));
+    background: rgb(var(--theme-light-color));
+}
+.response-status .response-display-options:hover, .response-status .response-display-options.popview-targeting, 
+._lch_ ~ .colorbox .response-status .response-display-options:hover, ._lch_ ~ .response-status .response-display-options.popview-targeting {
+    color: rgb(var(--theme-white-color));
+    background: rgb(var(--theme-midtone-color));
+}
+._lch_ ~ .pop-menu.response-display-options-menu {
+    background: rgb(var(--theme-dark-color));
+}
+
+.pop-menu.response-display-options-menu a::before {
+    color: rgb(var(--theme-midtone-color));
+}
+._lch_ ~ .pop-menu.response-display-options-menu a.pif-checkbox-checked::before {
+    color: rgb(var(--murasaki));
+}
+/*載入留言*/
+.load-holder .button, ._lch_ ~ .colorbox .load-holder .button {
+    color: rgb(var(--theme-midtone-color));
+    background: rgba(var(--sora), 0.8);
+}
+.load-holder .button:hover, ._lch_ ~ .colorbox .load-holder .button:hover {
+    color: rgb(var(--theme-white-color));
+    background: rgb(var(--sora));
+}
+.load-older-holder, .load-newer-holder, 
+._lch_ ~ .colorbox .load-older-holder, ._lch_ ~ .colorbox .load-newer-holder {
+    gap: 12px;
+    justify-content: start;
+}
+.load-older-holder .button, .load-newer-holder .button, 
+._lch_ ~ .colorbox .load-older-holder .button, ._lch_ ~ .colorbox .load-newer-holder .button {
+    flex: 0 0 30%;
+}
+/*留言選單*/
+.response-manager *, ._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager * {
+    color: rgb(var(--theme-light-color));
+}
+.response-manager, ._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager {
+    background: rgb(var(--theme-dark-color));
+    border-color: rgb(var(--theme-light-color));
+    border-radius: 4px;
+}
+.response-manager .add-reaction:hover, 
+.response-manager .edit:hover, 
+.response-manager .mention:hover, 
+.response-manager .option:hover, 
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .add-reaction:hover, 
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .edit:hover, 
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .mention:hover, 
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .option:hover {
+    color: rgb(var(--theme-white-color));
+    background: rgb(var(--theme-light-color));
+}
+
+._lch_ ~ .colorbox .cbox_right .cbox_close:hover {
+    color: rgba(var(--sakura));
+}
+/*回應數字*/
+.response_count {
+    color: rgb(var(--theme-light-color));
+    background-color: rgba(var(--theme-midtone-color), 0.1);
+}
+.new .response_count {
+    color: rgba(var(--theme-midtone-color));
+    background: rgb(var(--theme-light-color));
+}
+
+/*噗浪獸*/
+#dynamic_logo {
+    background-repeat: no-repeat;
+    background-image: url(https://i.imgur.com/4oTGZin.gif);
+    height: 300px;
+    width: 300px;
+    left: 10px;
+}
+#dynamic_logo img {
+    position: relative;
+    top: 160px;
+}
+
+/*時間軸*/
+.bottom_start {
+    color: rgb(var(--theme-light-color));
+    background: rgba(var(--theme-dark-color), 0.8);
+    border: rgb(var(--theme-light-color)) 1px solid;
+    border-image: none;
+    border-radius: 4px;
+    backdrop-filter: saturate(120%) blur(46px);
+    -webkit-backdrop-filter: saturate(120%) blur(46px);
+}
+.bottom-line {
+    background-color: rgb(var(--theme-light-color)) !important;
+}
+
+#time_show {
+    color: rgb(var(--theme-dark-color));
+    background: rgba(var(--theme-light-color), 0.8);
+    border: rgb(var(--theme-dark-color)) 1px solid;
+    border-image: none;
+    border-radius: 4px;
+    backdrop-filter: saturate(120%) blur(46px);
+    -webkit-backdrop-filter: saturate(120%) blur(46px);
+}
+
+/*河道箭頭*/
+.browse_button .cmp_arrow_left::before, .browse_button .cmp_arrow_right::before, .cmp_back_to_today {
+    opacity: 0;
+}
+.cmp_arrow_left {
+    height: 100px;
+    width: 133px;
+    margin-top: 75%;
+    background: url(http://i.imgur.com/kJMeDDt.png) center no-repeat;
+}
+.cmp_arrow_right {
+    height: 100px;
+    width: 133px;
+    margin-top: 75%;
+    background: url(http://i.imgur.com/aoj3d2E.png) center no-repeat;
+}
+.browse_button .cmp_back_to_today {
+    color: rgb(var(--theme-dark-color));
+    background: rgb(var(--theme-light-color));
+}
+
+/*河道控制選單*/
+#filter_tab a.filter_selected, #filter_tab a .unread_generic, #updater .item a {
+    color: rgb(var(--theme-light-color));
+    background: rgb(var(--theme-dark-color));
+}
+#filter_tab a, #filter_tab a.filter_selected .unread_generic, #updater .unread_generic {
+    color: rgb(var(--theme-dark-color));
+    background: rgb(var(--theme-light-color));
+}
+
+/*資訊區塊*/
+.dash-segment .segment-content {
+    color: rgb(var(--sakura));
+    background: rgba(var(--theme-dark-color), 0.77);
+}
+
+#plurk-dashboard .dash-segment-profile #dash-profile #full_name {
+    font-size: 16px;
+    color: rgb(var(--sakura));
+}
+
+/*圓形大頭貼*/
+#profile_pic {
+    border-radius: 50% !important;
+}
+.friend_holder img {
+    border-radius: 50%;
+}
+
+/*噗幣圖案*/
+#dash-profile {
+    background: transparent url(https://cdn.hinatazaka46.com/files/14/hinata/pages/hinachri2020/assets/images/poka-icon.png) no-repeat scroll right -10px bottom -10px;
+    background-size: 100px;
+}
+
+/*Karma值*/
+#plurk-dashboard #dash-stats .dash-stats-karma {
+    width: 40%;
+}
+.karma_hover {
+    margin: 10px 2px;
+}
+#karma {
+    position: relative;
+    display: inline-block;
+    padding: 0.1em;
+    text-align: left;
+    font-family: nixie;
+    font-size: 40px;
+    color: rgb(var(--theme-white-color));
+    text-shadow: 0px 0px 5px rgba(0, 190, 255, 0.7), 0px 0px 10px rgb(3, 103, 118), 0px 0px 20px rgb(0, 127, 255) !important;
+}
+/*背景燈絲*/
+#karma::after {
+    position: absolute;
+    left: 0.1em;
+    opacity: 0.4;
+    color: #828282;
+    content: '$$$$$';
+}
+/*karma箭頭*/
+#karma_arrow {
+    text-indent: 0px;
+    opacity: 1;
+    transition: opacity 0.5s 0.5s;
+}
+.dash-group-right:hover #karma_arrow, #layout_body:has(.karma_tooltip:hover) .dash-group-right #karma_arrow {
+    opacity: 1;
+}
+#karma_arrow.pif-arrow-up {
+    text-shadow: 0px 0px 6px rgba(121, 219, 34, 1);
+}
+#karma_arrow.pif-arrow-down {
+    text-shadow: 0px 0px 6px rgba(240, 87, 44, 1);
+}
+
+#dash-stats-table * {
+    text-align: left !important;
+    padding: 8px 6px 0 0 !important;
+    white-space: nowrap;
+}
+
+#plurk-dashboard #dash-stats table td {
+    color: rgb(var(--sora));
+}
+
+#plurk-dashboard a {
+    color: rgb(var(--mizu));
+}
+
+
+/*關注*/
+._lch_ ~ .friend-editor-popview .friend_man:first-child, ._lch_ ~ .friend-editor-popview .friend_man:last-child, 
+._lch_ ~ .request-editor-popview .friend_man:first-child, ._lch_ ~ .request-editor-popview .friend_man:last-child, 
+._lch_ ~ .respond-editor-popview .friend_man:first-child, ._lch_ ~ .respond-editor-popview .friend_man:last-child, 
+._lch_ ~ .follow-editor-popview .friend_man:first-child, ._lch_ ~ .follow-editor-popview .friend_man:last-child, 
+._lch_ ~ .notify-editor-popview .friend_man:first-child, ._lch_ ~ .notify-editor-popview .friend_man:last-child {
+    border-radius: 0;
+}
+._lch_ ~ .friend-editor-popview .friend_man, 
+._lch_ ~ .request-editor-popview .friend_man, 
+._lch_ ~ .respond-editor-popview .friend_man, 
+._lch_ ~ .follow-editor-popview .friend_man, 
+._lch_ ~ .notify-editor-popview .friend_man {
+    color: rgb(var(--theme-light-color)) !important;
+    background: rgb(var(--theme-dark-color)) !important;
+}
+._lch_ ~ .friend-editor-popview.friend_man:hover, 
+._lch_ ~ .request-editor-popview .friend_man:hover, 
+._lch_ ~ .respond-editor-popview .friend_man:hover, 
+._lch_ ~ .follow-editor-popview .friend_man:hover, 
+._lch_ ~ .notify-editor-popview .friend_man:hover {
+    color: rgb(var(--theme-dark-color)) !important;
+    background: rgb(var(--theme-light-color)) !important;
+}
+
+._lch_ ~ .pop-view .info_menu .menu {
+    border-top: rgb(var(--theme-light-color)) 1px solid;
+}
+
+/*頁尾*/
+#footer .copyright {
+    opacity: 0;
+}
+#footer a {
+    color: rgb(var(--mizu));
+}
+
+/*鼠標*/
+._lc_, ._lch_ ~ *, 
+.timeline-holder.vertical, 
+.plurk .video_holder a.pvideo.readonly:hover, 
+._lch_ ~ .pop-window .bookmark-editor .tags-holder li.tags-nothing, 
+plurk-dropdown .dropdown-item--disabled, 
+#bookmark_holder .bm_item .tag_holder ul p.tags-nothing,
+#plurk-dashboard .dash-segment-award .segment-content .award_bar div, 
+._lch_ ~ .colorbox .icons_holder .pif-video.disabled,
+.plurkForm.response-theme .char_updater .max-lines-tip__label, 
+._lch_ ~ .colorbox .plurkForm.response-theme .char_updater .max-lines-tip__label, 
+._lch_ ~ .pop-menu li a.no-hover, 
+._lch_ ~ .emo-pack-pop-window #emo-pack-viewer-header-header #emo-pack-viewer-header-header-right #emo-pack-viewer-header-last-edited {
+    /*cursor: url('https://cdn.cursors-4u.net/previews/boo-mario-f54cafb3-32.webp') 32 32, default;*/
+    cursor: url('https://cur.cursors-4u.net/games/gam-13/gam1211.cur'), default;
+}
+'{:is('{'), .edit.disabled, input[type=button]:disabled, input[type="submit"]:disabled, button:disabled, .button:disabled, .orange-but:disabled, .swal-button[disabled] {
+    cursor: url('https://cur.cursors-4u.net/games/gam-13/gam1211.cur'), default;
+}
+.preview-list .poll-preview.plurk-edit, .preview-list .video-preview.video-lock, 
+._lch_ ~ .colorbox .preview-list .poll-preview.plurk-edit, ._lch_ ~ .colorbox .preview-list .video-preview.video-lock, 
+.icons_holder.disabled li, ._lch_ ~ .colorbox .icons_holder.disabled li, 
+._lch_ ~ .pop-menu li a.disabled {
+    /*cursor: url('https://cdn.cursors-4u.net/previews/boo-mario-f54cafb3-32.webp') 32 32, default !important;*/
+    cursor: url('https://cur.cursors-4u.net/games/gam-13/gam1211.cur'), default !important;
+}
+'{:is('{'), #top_bar #top-bar-title #page_title.nohover:hover, #top_bar #top-bar-title #user_title.nohover:hover, #top_bar #top-bar-main .item.nohover:hover, #top_bar .item-reversed.nohover:hover, :is(url(})) {
+    cursor: url('https://cur.cursors-4u.net/games/gam-13/gam1211.cur'), default !important;
+}
+.timeline-holder, #dynamic_logo, #spider_cnt {
+    /*cursor: url('https://cdn.cursors-4u.net/css-previews/boo-sticking-out-tongue-b7055a3a-css.webp') 0 0, move;*/
+    cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1210.ani), url(https://cur.cursors-4u.net/games/gam-13/gam1210.png), move;
+}
+#plurk_ads, #plurk_ads img, #sliderAds, #sliderAds .adimg, #sliderAds .btnClose, .timeline #powerTip, #resp_banner_ads img.openx_img, 
+.dd_img, 
+._lch_ ~ .pop-view .qual_menu li, 
+._lch_ ~ #emoticon-selector .header .buttons .manager-button, ._lch_ ~ #emoticon-selector #emoticons-holder ul li, 
+._lch_ ~ #emoticon-selector #emoticon-tabs li, ._lch_ ~ #emoticon-selector #emoticon-tabs.show-arrow .tabs-arrow, 
+.emoticon-selector_img_on, .emoticon-selector_img_off, 
+._lch_ ~ .pop-window.video-preview-pop-window .pop-window-close, 
+._lch_ ~ .more-options .option-limit .options td, ._lch_ ~ .more-options .comp-input-td .comp-input, ._lch_ ~ .more-options .selection, ._lch_ ~ .more-options .checkbox, 
+._lch_ ~ .limited-selector .limited-selector-selected li, 
+.plurk a.meta, .plurk a.pictureservices, .plurk.plink, .timeline-cnt .plurk, .manager > a, .forum-manager > a, 
+._lch_ ~ .pop-window .plurk a.meta, ._lch_ ~ .pop-window .plurk a.pictureservices, ._lch_ ~ .pop-window .plurk.plink, ._lch_ ~ .colorbox .manager > a, ._lch_ ~ .colorbox .forum-manager > a, 
+.browse_button div, #filter_tab a, .snowflake:hover, .rotate_switch:hover, .anniversary:hover, 
+._lch_ ~ .pop-view .emo-adder-panel .panel-nav, ._lch_ ~ .pop-view .emo-adder-panel .search-emopack, ._lch_ ~ .pop-view .emo-adder-panel .emo-groups ul li, 
+._lch_ ~ .pop-view .emo-adder-have .emopack-link, ._lch_ ~ .pop-view .emo-adder-success .emopack-link, ._lch_ ~ .pop-view .emo-adder-email-confirm .emopack-link, 
+._lch_ ~ .pop-view .emo-adder-have .emopack-link-success, ._lch_ ~ .pop-view .emo-adder-success .emopack-link-success, ._lch_ ~ .pop-view .emo-adder-email-confirm .emopack-link-success, 
+._lch_ ~ .pop-view .emo-adder-have .emopack-link-verify, ._lch_ ~ .pop-view .emo-adder-success .emopack-link-verify, ._lch_ ~ .pop-view .emo-adder-email-confirm .emopack-link-verify, 
+span.emoticon_my_wrapper, span.emoticon_my_wrapper .emoticon_my, 
+._lch_ ~ .colorbox span.emoticon_my_wrapper, ._lch_ ~ .colorbox span.emoticon_my_wrapper .emoticon_my, 
+._lch_ ~ .colorbox .img-holder .cbox_close, ._lch_ ~ .colorbox .frame-holder .cbox_close, ._lch_ ~ .colorbox .musicPlayer, ._lch_ ~ .colorbox .openInExternalWindow, 
+._lch_ ~ .colorbox .cbox_right .cbox_close, ._lch_ ~ .colorbox .cbox_right .cbox_ads img, 
+._lch_ ~ .pop-view .emo-adder-panel .panel-nav .search-emopack, ._lch_ ~ .pop-view .emo-adder-panel .emo-groups ul li, 
+._lch_ ~ .pop-window .bookmark-editor .title-area .go-bookmarks, ._lch_ ~ .pop-window .bookmark-editor .tags-holder li.tag-item, 
+._lch_ ~ .tag-complete-list .pop-view-content .tags-select-list ul li.prediction-item, 
+plurk-dropdown .dropdown-item, 
+plurk-reactions .reactions__adder, ._lch_ ~ .colorbox plurk-reactions .reactions__adder, 
+plurk-response-reactions .reactions__collapsed-count, plurk-response-reactions .reactions__adder, 
+._lch_ ~ .colorbox plurk-response-reactions .reactions__collapsed-count, ._lch_ ~ .colorbox plurk-response-reactions .reactions__adder, 
+plurk-reaction-emoticon .reaction, ._lch_ ~ .colorbox plurk-reaction-emoticon .reaction,
+plurk-reaction-user-list-tab .reaction, plurk-reaction-user-list-loader .user-list .user-row .more-options, 
+#controller #currentTags #tagsList li.tag_wrapper, #bookmark_holder .bm_item .tag_holder ul li.tag_item, #bookmark_holder .bm_item .tag_holder ul li.tagAdd,
+#email_reminder_skip, #updater .item a, #onboarding_reminder_container #onboarding_reminder_close, .theme-modal a:hover, 
+#plurk-dashboard .dash-segment-profile #dash-profile .profile-info .edit-alias, #plurk-dashboard .dash-segment-profile #dash-profile .profile-info .remove-alias, 
+#plurk-dashboard.own img.profile-pic, 
+.submit_img, .icons_holder li, ._lch_ ~ .colorbox .icons_holder li, 
+.plurk_to span.pif-cancel, .plurk_schedule span.pif-cancel, .poll-editor-checkbox-label, 
+._lch_ ~ .pop-menu li a, 
+.checkbox, .checkbox--label, ._lch_ ~ .colorbox .checkbox, ._lch_ ~ .colorbox .checkbox--label, 
+.plurk-poll.ballot-disclosed .poll-candidate .candidate-count, ._lch_ ~ .colorbox .plurk-poll.ballot-disclosed .poll-candidate .candidate-count, 
+.response-status .response-display-options, .response-manager .edit, .response-manager .mention, .response-manager .option, .response-manager .add-reaction, 
+._lch_ ~ .colorbox .response-status .response-display-options, ._lch_ ~ .colorbox .response-manager .edit, ._lch_ ~ .colorbox .response-manager .mention, ._lch_ ~ .colorbox .response-manager .option, ._lch_ ~ .colorbox .response-manager .add-reaction, 
+.new_response_hint, ._lch_ ~ .colorbox .new_response_hint, 
+._lch_ ~ .pop-window .user_list .title .tab, ._lch_ ~ .pop-window .reaction_user_list .title .tab, 
+.noti-msg .close, 
+._lch_ ~ .pop-view .info_menu .alias, ._lch_ ~ .pop-view .info_menu .edit-alias, ._lch_ ~ .pop-view .info_menu .remove-alias, 
+._lch_ ~ .pop-view .info_menu .menu li, ._lch_ ~ .pop-view .info_menu .more_option span, 
+.friends-select-list li, ._lch_ ~ .pop-view .friends-select-list li, 
+._lch_ ~ #noti-list .header .noti-alert-switch, ._lch_ ~ #noti-list .requests .load-more, ._lch_ ~ #noti-list li, 
+._lch_ ~ .pop-window .pop-window-back, ._lch_ ~ .pop-window .pop-window-close, ._lch_ ~ .pop-window #pop-window-tabs > ul li a {
+    /*cursor: url('https://cdn.cursors-4u.net/previews/boo-link-select-91739595-32.webp') 32 32, pointer;*/
+    cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1207.cur), pointer;
+}
+'{:is('{'), a, #music_player .player-control a, input[type=button], input[type="submit"], button, .button, .orange-but, .swal-button, .swal-close, :is(url(})) {
+    cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1207.cur), pointer;
+}
+.preview-list ul li, ._lch_ ~ .colorbox .preview-list ul li, ._lch_ ~ .pop-view .friend_man {
+    /*cursor: url('https://cdn.cursors-4u.net/previews/boo-link-select-91739595-32.webp') 32 32, pointer !important;*/
+    cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1207.cur), pointer !important;
+}
+'{:is('{'), #top_bar #top-bar-title #page_title:hover, #top_bar #top-bar-title #user_title:hover, #top_bar .item:hover, #top_bar .item-reversed:hover, :is(url(})) {
+    cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1207.cur), pointer !important;
+}
+._lch_ ~ #emoticon-selector .header .buttons .premium-info, 
+._lch_ ~ .poll-editor-popwindow .poll-editor-settings-item-title-info, .plurk-poll--footer .question-mark {
+    /*cursor: url('https://cdn.cursors-4u.net/previews/boo-help-7ee73c1d-32.webp') 32 32, help;*/
+    cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1206.cur), help;
+}
+._lch_ ~ .limited-selector .limited-selector-selected ul, ._lch_ ~ .limited-selector .limited-selector-selected li.limited-selector-input, 
+._lch_ ~ .pop-view .info_menu .alias .input-alias[contenteditable="true"] {
+    /*cursor: url('https://cdn.cursors-4u.net/previews/boo-text-select-609f6317-32.webp') 35 39, text;*/
+    cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1201.cur), text;
+}
+'{:is('{'), input, textarea, :is(url(})) {
+    cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1201.cur), text;
+}
+.submit_img.submit_img--disabled, 
+.plurkForm.response-theme.response-theme--edit.disabled .plurk_editor_form .small-button.save,
+._lch_ ~ .colorbox .plurkForm.response-theme.response-theme--edit.disabled .plurk_editor_form .small-button.save {
+    /*cursor: url('https://cdn.cursors-4u.net/previews/boo-unavailable-5f05fe0c-32.webp') 37 37, not-allowed;*/
+    cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1202.cur), not-allowed;
+}
+
+/*加載圖案*/
+/*頁面*/
+.loading img {
+    height: 0;
+    width: 0;
+}
+.loading, ._lch_ ~ .colorbox .loading {
+    background: transparent url(http://i.imgur.com/2K4ePPW.gif) no-repeat scroll center center !important;
+    margin-top: 3%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 133px;
+    height: 150px;
+}
+/*通知*/
+._lch_ ~ #noti-list .loading img {
+    height: 0;
+    width: 0;
+}
+._lch_ ~ #noti-list .loading {
+    background: transparent url(http://i.imgur.com/2K4ePPW.gif) no-repeat scroll center center !important;
+    background-size: 25% !important;
+    margin-left: auto;
+    margin-right: auto;
+    width: 133px;
+    height: 150px;
+}
+/*彈出視窗*/
+._lch_ ~ .pop-window .pop-window-loading img {
+    height: 0;
+    width: 0;
+}
+._lch_ ~ .pop-window .pop-window-loading {
+    background: transparent url(http://i.imgur.com/2K4ePPW.gif) no-repeat scroll center center !important;
+    width: 133px;
+    height: 150px;
+}
+/*自訂佈景*/
+._lch_ ~ .pop-window .js-loading img {
+    height: 0;
+    width: 0;
+}
+._lch_ ~ .pop-window .js-loading {
+    background: transparent url(http://i.imgur.com/2K4ePPW.gif) no-repeat scroll center center !important;
+    margin-top: 3%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 133px;
+    height: 150px;
+}
+/*回應*/
+.response_box .loading img, ._lch_ ~ .colorbox .response_box .loading img {
+    height: 0;
+    width: 0;
+}
+/*河道*/
+.timeline-holder .loading-div img {
+    height: 0;
+    width: 0;
+}
+.timeline-holder .loading-div::before {
+    content: "";
+    display: block;
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+    background: url(https://cdn.hinatazaka46.com/images/14/30c/eecaa9687bd28b93a8cd1285662d4.png) no-repeat;
+    background-size: 100%;
+    width: 300px;
+    height: 300px;
+    transform-origin: center center;
+    animation: everplurk 300ms cubic-bezier(0.68, -0.6, 0.32, 1.6) alternate infinite;
+}
+
+/*設定捲軸(-webkit-scrollbar)*/
+._lch_, ._lch_ *, ._lch_ ~ *, ._lch_ ~ * * {
+    scrollbar-color: rgb(var(--theme-dark-color)) rgb(var(--theme-light-color));
+    scrollbar-width: thin;
+}
