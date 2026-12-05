@@ -267,12 +267,12 @@ button, h2 {
     display: inline-block;
     position: relative;
     top: 3px;
-    left: 30px;
+    inset-inline-start: 30px;
 }
 .td_img {
     position: absolute;
     top: 6px;
-    left: 12px;
+    inset-inline-start: 12px;
     z-index: 100;
 }
 .p_img img {
@@ -285,14 +285,15 @@ button, h2 {
 }
 .plurk_icon {
     margin-top: 3px;
-    margin-left: 15px;
+    margin-inline-start: 15px;
 }
 .pinned_plurk_icon {
-    left: -9px;
+    inset-inline-start: -9px;
 }
 .plurk_icon.coin {
-    margin-left: 5px;
+    margin-inline-start: 5px;
 }
+
 /*彈跳視窗的噗*/
 ._lch_ ~ .colorbox .plurk {
     color: rgb(var(--theme-light-color));
@@ -504,6 +505,7 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
     height: 300px;
     width: 300px;
     left: 10px;
+    right: auto;
 }
 #dynamic_logo img {
     position: relative;
