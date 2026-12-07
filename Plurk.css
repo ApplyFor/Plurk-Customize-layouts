@@ -185,12 +185,23 @@ button, h2 {
 
 /*噗文*/
 #form_holder {
-    box-shadow: 1px 1px 3px -3px #fff;
     background: rgb(var(--theme-dark-color));
     border-radius: 0 0 4px 4px;
+    box-shadow: 3px 3px 3px -3px rgb(var(--sakura));
+}
+#form_holder::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 100%;
+  height: 10px;
+  border-right: rgb(var(--theme-light-color)) 2px solid;
+  z-index: -1;
+  box-shadow: 3px 3px 3px -3px rgb(var(--sakura));
 }
 .plurk_cnt {
     color: rgb(var(--theme-light-color));
+    box-shadow: 3px 3px 3px -3px rgb(var(--sakura));
 }
 .plurk_cnt, .response_box, .plurk_box .mini_form {
     background: rgb(var(--theme-dark-color));
@@ -393,7 +404,7 @@ button, h2 {
     border: rgba(var(--mizu), 0.12) 1px solid !important;
 }
 
-/*互動*/
+/*新增互動*/
 plurk-reaction-emoticon .reaction, .reactions__adder, 
 ._lch_ ~ .colorbox plurk-reaction-emoticon .reaction, ._lch_ ~ .colorbox .reactions__adder {
     color: rgb(var(--theme-midtone-color));
@@ -426,6 +437,20 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
     background: rgb(var(--mizu));
 }
 
+/*喜歡*/
+._lch_ ~ .pop-window .user_list a {
+    color: rgb(var(--theme-white-color));
+}
+._lch_ ~ .pop-window .user_list a:hover {
+    background: rgba(var(--mizu), 0.2);
+}
+._lch_ ~ .pop-window .user_list .nick_name {
+    color: #ddd;
+}
+/*互動*/
+._lch_ ~ .pop-window .reaction_user_list .title {
+    background: rgb(var(--theme-dark-color));
+}
 /*回應顯示方式*/
 .response-status .response-display-options, ._lch_ ~ .colorbox .response-status .response-display-options {
     color: rgb(var(--theme-midtone-color));
@@ -474,13 +499,27 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
     border-radius: 4px;
 }
 .response-manager .add-reaction:hover, 
+.response-manager .add-reaction[data-toggle-from], 
 .response-manager .edit:hover, 
 .response-manager .mention:hover, 
 .response-manager .option:hover, 
+.response-manager .edit[data-toggle-from], 
+.response-manager .mention[data-toggle-from], 
+.response-manager .option[data-toggle-from], 
+.response-manager .edit.popview-targeting, 
+.response-manager .mention.popview-targeting, 
+.response-manager .option.popview-targeting, 
 ._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .add-reaction:hover, 
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .add-reaction[data-toggle-from], 
 ._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .edit:hover, 
 ._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .mention:hover, 
-._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .option:hover {
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .option:hover, 
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .edit[data-toggle-from], 
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .mention[data-toggle-from], 
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .option[data-toggle-from],
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .edit.popview-targeting, 
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .mention.popview-targeting, 
+._lch_ ~ .colorbox .cbox_right .cbox_response .response-manager .option.popview-targeting {
     color: rgb(var(--theme-white-color));
     background: rgb(var(--theme-light-color));
 }
@@ -492,6 +531,8 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
 .response_count {
     color: rgb(var(--theme-light-color));
     background-color: rgba(var(--theme-midtone-color), 0.1);
+    padding-inline-start: 7px; /*4px*/
+    margin-inline-start: -3px;
 }
 .new .response_count {
     color: rgba(var(--theme-midtone-color));
@@ -690,7 +731,6 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
 .timeline-holder.vertical, 
 .plurk .video_holder a.pvideo.readonly:hover, 
 ._lch_ ~ .pop-window .bookmark-editor .tags-holder li.tags-nothing, 
-plurk-dropdown .dropdown-item--disabled, 
 #bookmark_holder .bm_item .tag_holder ul p.tags-nothing,
 #plurk-dashboard .dash-segment-award .segment-content .award_bar div, 
 ._lch_ ~ .colorbox .icons_holder .pif-video.disabled,
@@ -701,7 +741,7 @@ plurk-dropdown .dropdown-item--disabled,
     /*cursor: url('https://cdn.cursors-4u.net/previews/boo-mario-f54cafb3-32.webp') 32 32, default;*/
     cursor: url('https://cur.cursors-4u.net/games/gam-13/gam1211.cur'), default;
 }
-'{:is('{'), .edit.disabled, input[type=button]:disabled, input[type="submit"]:disabled, button:disabled, .button:disabled, .orange-but:disabled, .swal-button[disabled] {
+'{:is('{'), plurk-dropdown .dropdown-item--disabled, .edit.disabled, input[type=button]:disabled, input[type="submit"]:disabled, button:disabled, .button:disabled, .orange-but:disabled, .swal-button[disabled] {
     cursor: url('https://cur.cursors-4u.net/games/gam-13/gam1211.cur'), default;
 }
 .preview-list .poll-preview.plurk-edit, .preview-list .video-preview.video-lock, 
@@ -736,17 +776,17 @@ plurk-dropdown .dropdown-item--disabled,
 ._lch_ ~ .pop-view .emo-adder-have .emopack-link-verify, ._lch_ ~ .pop-view .emo-adder-success .emopack-link-verify, ._lch_ ~ .pop-view .emo-adder-email-confirm .emopack-link-verify, 
 span.emoticon_my_wrapper, span.emoticon_my_wrapper .emoticon_my, 
 ._lch_ ~ .colorbox span.emoticon_my_wrapper, ._lch_ ~ .colorbox span.emoticon_my_wrapper .emoticon_my, 
+._lch_ ~ .pop-window span.emoticon_my_wrapper, ._lch_ ~ .pop-window span.emoticon_my_wrapper .emoticon_my, 
 ._lch_ ~ .colorbox .img-holder .cbox_close, ._lch_ ~ .colorbox .frame-holder .cbox_close, ._lch_ ~ .colorbox .musicPlayer, ._lch_ ~ .colorbox .openInExternalWindow, 
 ._lch_ ~ .colorbox .cbox_right .cbox_close, ._lch_ ~ .colorbox .cbox_right .cbox_ads img, 
 ._lch_ ~ .pop-view .emo-adder-panel .panel-nav .search-emopack, ._lch_ ~ .pop-view .emo-adder-panel .emo-groups ul li, 
 ._lch_ ~ .pop-window .bookmark-editor .title-area .go-bookmarks, ._lch_ ~ .pop-window .bookmark-editor .tags-holder li.tag-item, 
 ._lch_ ~ .tag-complete-list .pop-view-content .tags-select-list ul li.prediction-item, 
-plurk-dropdown .dropdown-item, 
 plurk-reactions .reactions__adder, ._lch_ ~ .colorbox plurk-reactions .reactions__adder, 
 plurk-response-reactions .reactions__collapsed-count, plurk-response-reactions .reactions__adder, 
 ._lch_ ~ .colorbox plurk-response-reactions .reactions__collapsed-count, ._lch_ ~ .colorbox plurk-response-reactions .reactions__adder, 
 plurk-reaction-emoticon .reaction, ._lch_ ~ .colorbox plurk-reaction-emoticon .reaction,
-plurk-reaction-user-list-tab .reaction, plurk-reaction-user-list-loader .user-list .user-row .more-options, 
+._lch_ ~ .pop-window plurk-reaction-user-list-tab .reaction, ._lch_ ~ .pop-window plurk-reaction-user-list-loader .user-list .user-row .more-options, 
 #controller #currentTags #tagsList li.tag_wrapper, #bookmark_holder .bm_item .tag_holder ul li.tag_item, #bookmark_holder .bm_item .tag_holder ul li.tagAdd,
 #email_reminder_skip, #updater .item a, #onboarding_reminder_container #onboarding_reminder_close, .theme-modal a:hover, 
 #plurk-dashboard .dash-segment-profile #dash-profile .profile-info .edit-alias, #plurk-dashboard .dash-segment-profile #dash-profile .profile-info .remove-alias, 
@@ -769,7 +809,7 @@ plurk-reaction-user-list-tab .reaction, plurk-reaction-user-list-loader .user-li
     /*cursor: url('https://cdn.cursors-4u.net/previews/boo-link-select-91739595-32.webp') 32 32, pointer;*/
     cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1207.cur), pointer;
 }
-'{:is('{'), a, #music_player .player-control a, input[type=button], input[type="submit"], button, .button, .orange-but, .swal-button, .swal-close, :is(url(})) {
+'{:is('{'), a, #music_player .player-control a, plurk-dropdown .dropdown-item, input[type=button], input[type="submit"], button, .button, .orange-but, .swal-button, .swal-close, :is(url(})) {
     cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1207.cur), pointer;
 }
 .preview-list ul li, ._lch_ ~ .colorbox .preview-list ul li, ._lch_ ~ .pop-view .friend_man {
@@ -844,6 +884,19 @@ plurk-reaction-user-list-tab .reaction, plurk-reaction-user-list-loader .user-li
 ._lch_ ~ .pop-window .js-loading {
     background: transparent url(http://i.imgur.com/2K4ePPW.gif) no-repeat scroll center center !important;
     margin-top: 3%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 133px;
+    height: 150px;
+}
+/*互動*/
+._lch_ ~ .pop-window plurk-reaction-user-list-loader .user-list__loading > img {
+    height: 0;
+    width: 0;
+}
+._lch_ ~ .pop-window plurk-reaction-user-list-loader .user-list__loading {
+    background: transparent url(http://i.imgur.com/2K4ePPW.gif) no-repeat scroll center center !important;
+    background-size: 50% !important;
     margin-left: auto;
     margin-right: auto;
     width: 133px;
