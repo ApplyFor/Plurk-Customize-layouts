@@ -727,7 +727,9 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
 }
 
 /*鼠標*/
-._lc_, ._lch_ ~ *, 
+'{:is('{'), html, body, :is(url(})) {
+    cursor: url('https://cur.cursors-4u.net/games/gam-13/gam1211.cur'), auto;
+}
 .timeline-holder.vertical, 
 .plurk .video_holder a.pvideo.readonly:hover, 
 ._lch_ ~ .pop-window .bookmark-editor .tags-holder li.tags-nothing, 
@@ -741,7 +743,7 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
     /*cursor: url('https://cdn.cursors-4u.net/previews/boo-mario-f54cafb3-32.webp') 32 32, default;*/
     cursor: url('https://cur.cursors-4u.net/games/gam-13/gam1211.cur'), default;
 }
-'{:is('{'), plurk-dropdown .dropdown-item--disabled, .edit.disabled, input[type=button]:disabled, input[type="submit"]:disabled, button:disabled, .button:disabled, .orange-but:disabled, .swal-button[disabled] {
+'{:is('{'), plurk-dropdown .dropdown-item--disabled, .edit.disabled, input[type=button]:disabled, input[type="submit"]:disabled, button:disabled, .button:disabled, .orange-but:disabled, .swal-button[disabled], :is(url(})) {
     cursor: url('https://cur.cursors-4u.net/games/gam-13/gam1211.cur'), default;
 }
 .preview-list .poll-preview.plurk-edit, .preview-list .video-preview.video-lock, 
