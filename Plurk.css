@@ -733,7 +733,7 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
 ._lch_ ~ .pop-window .bookmark-editor .tags-holder li.tags-nothing, 
 #bookmark_holder .bm_item .tag_holder ul p.tags-nothing,
 #plurk-dashboard .dash-segment-award .segment-content .award_bar div, 
-._lch_ ~ .colorbox .icons_holder .pif-video.disabled,
+.icons_holder .pif-video.disabled, ._lch_ ~ .colorbox .icons_holder .pif-video.disabled, ._lch_ ~ .pop-window .icons_holder .pif-video.disabled,
 .plurkForm.response-theme .char_updater .max-lines-tip__label, 
 ._lch_ ~ .colorbox .plurkForm.response-theme .char_updater .max-lines-tip__label, 
 ._lch_ ~ .pop-menu li a.no-hover, 
@@ -746,7 +746,7 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
 }
 .preview-list .poll-preview.plurk-edit, .preview-list .video-preview.video-lock, 
 ._lch_ ~ .colorbox .preview-list .poll-preview.plurk-edit, ._lch_ ~ .colorbox .preview-list .video-preview.video-lock, 
-.icons_holder.disabled li, ._lch_ ~ .colorbox .icons_holder.disabled li, 
+.icons_holder.disabled li, ._lch_ ~ .colorbox .icons_holder.disabled li, ._lch_ ~ .pop-window .icons_holder.disabled li, 
 ._lch_ ~ .pop-menu li a.disabled {
     /*cursor: url('https://cdn.cursors-4u.net/previews/boo-mario-f54cafb3-32.webp') 32 32, default !important;*/
     cursor: url('https://cur.cursors-4u.net/games/gam-13/gam1211.cur'), default !important;
@@ -791,7 +791,7 @@ plurk-reaction-emoticon .reaction, ._lch_ ~ .colorbox plurk-reaction-emoticon .r
 #email_reminder_skip, #updater .item a, #onboarding_reminder_container #onboarding_reminder_close, .theme-modal a:hover, 
 #plurk-dashboard .dash-segment-profile #dash-profile .profile-info .edit-alias, #plurk-dashboard .dash-segment-profile #dash-profile .profile-info .remove-alias, 
 #plurk-dashboard.own img.profile-pic, 
-.submit_img, .icons_holder li, ._lch_ ~ .colorbox .icons_holder li, 
+.submit_img, .icons_holder li, ._lch_ ~ .colorbox .icons_holder li, ._lch_ ~ .pop-window .icons_holder li, 
 .plurk_to span.pif-cancel, .plurk_schedule span.pif-cancel, .poll-editor-checkbox-label, 
 ._lch_ ~ .pop-menu li a, 
 .checkbox, .checkbox--label, ._lch_ ~ .colorbox .checkbox, ._lch_ ~ .colorbox .checkbox--label, 
@@ -812,7 +812,7 @@ plurk-reaction-emoticon .reaction, ._lch_ ~ .colorbox plurk-reaction-emoticon .r
 '{:is('{'), a, #music_player .player-control a, plurk-dropdown .dropdown-item, input[type=button], input[type="submit"], button, .button, .orange-but, .swal-button, .swal-close, :is(url(})) {
     cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1207.cur), pointer;
 }
-.preview-list ul li, ._lch_ ~ .colorbox .preview-list ul li, ._lch_ ~ .pop-view .friend_man {
+.preview-list ul li, ._lch_ ~ .colorbox .preview-list ul li, ._lch_ ~ .pop-window .preview-list ul li, ._lch_ ~ .pop-view .friend_man {
     /*cursor: url('https://cdn.cursors-4u.net/previews/boo-link-select-91739595-32.webp') 32 32, pointer !important;*/
     cursor: url(https://cur.cursors-4u.net/games/gam-13/gam1207.cur), pointer !important;
 }
