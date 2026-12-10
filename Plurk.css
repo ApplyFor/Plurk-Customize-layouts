@@ -258,11 +258,6 @@ button, h2 {
 .timeline-cnt .plurk_box {
     width: 440px;
 }
-/* 修正過高的噗載入留言錯位 */
-._lc_:has(#form_holder .loading:not(.hide)) { 
-    height: 150vh;
-    overflow-y: hidden;
-}
 /*回應的噗*/
 .list-container .empty {
     color: rgb(var(--gunjyo));
@@ -553,28 +548,9 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
     top: 160px;
 }
 
-/*時間軸*/
-.bottom_start {
-    color: rgb(var(--theme-light-color));
-    background: rgba(var(--theme-dark-color), 0.8);
-    border: rgb(var(--theme-light-color)) 1px solid;
-    border-image: none;
-    border-radius: 4px;
-    backdrop-filter: saturate(120%) blur(46px);
-    -webkit-backdrop-filter: saturate(120%) blur(46px);
-}
-.bottom-line {
-    background-color: rgb(var(--theme-light-color)) !important;
-}
-
-#time_show {
-    color: rgb(var(--theme-dark-color));
-    background: rgba(var(--theme-light-color), 0.8);
-    border: rgb(var(--theme-dark-color)) 1px solid;
-    border-image: none;
-    border-radius: 4px;
-    backdrop-filter: saturate(120%) blur(46px);
-    -webkit-backdrop-filter: saturate(120%) blur(46px);
+/*修正過高的噗載入留言錯位*/
+._lc_:has(#form_holder .loading:not(.hide)) { 
+    height: 150vh;
 }
 
 /*河道箭頭*/
@@ -608,7 +584,35 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
     background: rgb(var(--theme-light-color));
 }
 
+/*時間軸*/
+.bottom_start {
+    color: rgb(var(--theme-light-color));
+    background: rgba(var(--theme-dark-color), 0.8);
+    border: rgb(var(--theme-light-color)) 1px solid;
+    border-image: none;
+    border-radius: 4px;
+    backdrop-filter: saturate(120%) blur(46px);
+    -webkit-backdrop-filter: saturate(120%) blur(46px);
+}
+.bottom-line {
+    background-color: rgb(var(--theme-light-color)) !important;
+}
+
+#time_show {
+    color: rgb(var(--theme-dark-color));
+    background: rgba(var(--theme-light-color), 0.8);
+    border: rgb(var(--theme-dark-color)) 1px solid;
+    border-image: none;
+    border-radius: 4px;
+    backdrop-filter: saturate(120%) blur(46px);
+    -webkit-backdrop-filter: saturate(120%) blur(46px);
+}
+
 /*資訊區塊*/
+#dashboard_holder {
+    max-width: 1080px;
+}
+
 .dash-segment .segment-content {
     color: rgb(var(--sakura));
     background: rgba(var(--theme-dark-color), 0.77);
@@ -672,6 +676,11 @@ plurk-reaction-emoticon .reaction, .reactions__adder,
 }
 #karma_arrow.pif-arrow-down {
     text-shadow: 0px 0px 6px rgba(240, 87, 44, 1);
+}
+
+#plurk-dashboard #dash-stats table {
+    float: right;
+    margin-right: 10%;
 }
 
 #dash-stats-table * {
@@ -886,6 +895,19 @@ plurk-reaction-emoticon .reaction, ._lch_ ~ .colorbox plurk-reaction-emoticon .r
 ._lch_ ~ .pop-window .js-loading {
     background: transparent url(http://i.imgur.com/2K4ePPW.gif) no-repeat scroll center center !important;
     margin-top: 3%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 133px;
+    height: 150px;
+}
+/*表情符號*/
+._lch_ ~ #emoticon-selector #emoticon-tabs ~ .emoticon-loading .emoticon-loading__spinner {
+    height: 0;
+    width: 0;
+}
+._lch_ ~ #emoticon-selector .is-loading > #emoticon-tabs ~ .emoticon-loading {
+    background: rgb(var(--theme-dark-color)) url(http://i.imgur.com/2K4ePPW.gif) no-repeat scroll center center !important;
+    margin-top: 20%;
     margin-left: auto;
     margin-right: auto;
     width: 133px;
